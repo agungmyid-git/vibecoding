@@ -1,4 +1,4 @@
-# Panduan Vibecoder
+# Panduan Vibe Coding
 
 Situs panduan berbahasa Indonesia bagi vibecoder non-IT: memahami apa yang dibangun bersama AI, dari fondasi, keamanan, infrastruktur, hingga scaling.
 

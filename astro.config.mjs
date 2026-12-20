@@ -6,7 +6,7 @@ export default defineConfig({
   site: 'https://vc.agung.my.id',
   integrations: [
     starlight({
-      title: 'Panduan Vibecoder',
+      title: 'Panduan Vibe Coding',
       description:
         'Panduan lengkap berbahasa Indonesia bagi vibecoder non-IT: memahami apa yang dibangun bersama AI, dari fondasi, keamanan, infrastruktur, hingga scaling.',
       defaultLocale: 'root',

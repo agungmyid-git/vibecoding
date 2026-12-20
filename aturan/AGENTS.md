@@ -1,7 +1,7 @@
-# Aturan Proyek (berdasarkan Panduan Vibecoder)
+# Aturan Proyek (berdasarkan Panduan Vibe Coding)
 
 <!--
-Sumber: https://vc.agung.my.id (Panduan Vibecoder)
+Sumber: https://vc.agung.my.id (Panduan Vibe Coding)
 Cara pakai: simpan file ini di folder utama proyekmu. Ganti nama sesuai alat AI:
 - AGENTS.md  → Codex, Gemini CLI, Copilot, Cursor, dan banyak alat lain
 - CLAUDE.md  → Claude Code
@@ -83,7 +83,7 @@ Saya bukan programmer berlatar belakang IT. Saya ingin memahami apa yang dibangu
 
 ## Referensi
 
-Jika butuh penjelasan lebih dalam tentang prinsip di atas, rujuk Panduan Vibecoder:
+Jika butuh penjelasan lebih dalam tentang prinsip di atas, rujuk Panduan Vibe Coding:
 - Ringkasan: https://vc.agung.my.id/llms.txt
 - Isi lengkap: https://vc.agung.my.id/llms-full.txt
 - Checklist sebelum rilis: https://vc.agung.my.id/referensi/checklist-rilis/

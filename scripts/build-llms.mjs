@@ -55,7 +55,7 @@ for (const [dir, label] of SECTIONS) {
   pages.push({ label, items });
 }
 
-const intro = `# Panduan Vibecoder
+const intro = `# Panduan Vibe Coding
 
 > Panduan berbahasa Indonesia bagi vibecoder non-IT agar aplikasi dan situs yang dibangun bersama AI mengikuti prinsip rekayasa perangkat lunak yang baik: fondasi, kerja dengan AI, keamanan, database, pengujian, deploy, operasional, scaling, dan pemeliharaan.
 
@@ -85,6 +85,6 @@ writeFileSync('public/aturan/AGENTS.md', aturan);
 writeFileSync('public/aturan/CLAUDE.md', aturan);
 writeFileSync(
   'public/aturan/vibecoder.mdc',
-  `---\ndescription: Aturan proyek berdasarkan Panduan Vibecoder (keamanan, kualitas, cara kerja)\nalwaysApply: true\n---\n\n${aturan}`,
+  `---\ndescription: Aturan proyek berdasarkan Panduan Vibe Coding (keamanan, kualitas, cara kerja)\nalwaysApply: true\n---\n\n${aturan}`,
 );
 console.log('File aturan disalin ke public/aturan/');

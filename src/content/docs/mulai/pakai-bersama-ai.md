@@ -61,7 +61,7 @@ Tempel ini sebagai pesan pertama saat memulai proyek baru. Ganti bagian dalam ku
 Saya ingin membangun [jelaskan aplikasi/website], untuk [siapa penggunanya].
 
 Saya bukan programmer berlatar belakang IT, jadi tolong:
-- Ikuti prinsip Panduan Vibecoder: https://vc.agung.my.id/llms.txt
+- Ikuti prinsip Panduan Vibe Coding: https://vc.agung.my.id/llms.txt
   (isi lengkap: https://vc.agung.my.id/llms-full.txt). Jika kamu tidak bisa
   membuka tautan, terapkan prinsip umum: rahasia hanya di server, cek login dan
   izin di server, validasi input, aturan akses database, perubahan kecil, dan tes.
