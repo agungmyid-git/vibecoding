@@ -19,7 +19,10 @@ export default defineConfig({
       editLink: { baseUrl: 'https://github.com/agungmyid-git/vibecoding/edit/main/' },
       lastUpdated: true,
       customCss: ['./src/styles/custom.css'],
-      components: { SocialIcons: './src/components/SocialIcons.astro' },
+      components: {
+        SocialIcons: './src/components/SocialIcons.astro',
+        Footer: './src/components/Footer.astro',
+      },
       head: [
         { tag: 'meta', attrs: { property: 'og:locale', content: 'id_ID' } },
       ],

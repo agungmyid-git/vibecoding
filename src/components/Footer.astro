@@ -1,0 +1,34 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default />
+<div class="footer-situs">
+  <p class="tautan">
+    <a href="/">Beranda Panduan Vibecoder</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/agungmyid-git/vibecoding" target="_blank" rel="noopener noreferrer">github.com/agungmyid-git/vibecoding</a>
+  </p>
+  <p class="hak-cipta">
+    © 2026 dikembangkan oleh <a href="https://agung.my.id" target="_blank" rel="noopener noreferrer">agung.my.id</a>
+  </p>
+</div>
+
+<style>
+  .footer-situs {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    text-align: center;
+    font-size: var(--sl-text-sm);
+  }
+  .footer-situs p { margin: 0.4rem 0; }
+  .footer-situs a {
+    color: var(--sl-color-text-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .footer-situs a:hover { text-decoration: underline; }
+  .tautan span { margin: 0 0.35rem; color: var(--sl-color-gray-3); }
+  .hak-cipta { color: var(--sl-color-gray-3); }
+</style>
