@@ -65,6 +65,39 @@ laporkan bug-nya, jangan ubah tesnya agar lulus.
 Saat tes gagal, AI kadang mengubah tesnya agar lulus, atau menambahkan `.skip`, alih-alih memperbaiki kode. Tuliskan larangan ini di file instruksi proyek, dan periksa diff file tes dengan teliti.
 :::
 
+## Jadikan tes kebiasaan bawaan
+
+Kalau tidak diminta, kebanyakan alat AI langsung menulis fitur dan jarang menyertakan tes. Ubah kebiasaan itu sejak awal dengan menuliskannya di [file aturan proyek](/ai/konteks-dan-aturan/):
+
+```text
+Setiap kali membuat atau mengubah fitur, tulis juga tesnya dan jalankan
+semua tes sebelum menyatakan pekerjaan selesai.
+```
+
+Untuk aplikasi web, beberapa **tes E2E** untuk alur terpenting (daftar, login, transaksi utama) sangat membantu menjaga produk tetap stabil, karena tes itu meniru apa yang benar-benar dilakukan pengguna.
+
+## Ketemu bug? Tulis tesnya dulu
+
+Saat menemukan bug, jangan langsung minta "perbaiki". Urutan yang lebih aman:
+
+1. Minta AI menulis tes yang **mereproduksi bug** itu. Tes ini harus **gagal** dulu, sebagai bukti bug-nya tertangkap.
+2. Baru minta AI memperbaiki kodenya sampai tes itu lulus.
+3. Tes tersebut tetap disimpan, sehingga kalau bug yang sama muncul lagi suatu hari, kamu langsung tahu.
+
+```text
+Ada bug: [jelaskan]. Langkah 1: tulis tes yang mereproduksi bug ini dan
+pastikan tesnya gagal. Tunjukkan hasilnya ke saya. Langkah 2: setelah saya
+setuju, perbaiki kodenya sampai tes itu lulus tanpa mengubah tesnya.
+```
+
+## Mengenal TDD
+
+**Test-driven development (TDD)** membalik urutan biasa: tulis tes dulu, baru tulis kodenya. Siklusnya pendek: tulis tes yang gagal, tulis kode secukupnya sampai lulus, lalu rapikan.
+
+TDD cocok dipakai bersama AI karena tes menjadi **spesifikasi yang bisa dicek mesin**. Kamu menjelaskan perilaku yang diinginkan dalam bentuk tes, dan AI tahu persis kapan pekerjaannya selesai. Kamu tidak harus memakai TDD untuk semua hal. Mulailah dari bagian yang aturannya jelas dan penting, misalnya hitungan harga, diskon, atau hak akses.
+
+Setelah tes tersedia, kamu juga bisa [merapikan kode](/pemeliharaan/utang-teknis/) secara rutin dengan lebih tenang, karena tes akan memberi tahu kalau ada yang rusak.
+
 ## Tes manual tetap penting
 
 Sebelum rilis, coba sendiri alur-alur utama seperti pengguna sungguhan, di HP dan laptop, termasuk skenario "nakal": klik dua kali, tombol back, isian aneh, koneksi putus.

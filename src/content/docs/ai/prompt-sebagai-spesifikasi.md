@@ -63,6 +63,44 @@ Sebelum mengerjakan, buat daftar edge case dan skenario penyalahgunaan
 untuk fitur ini, lalu jelaskan bagaimana masing-masing akan ditangani.
 ```
 
+## Tunjukkan, jangan hanya ceritakan
+
+Satu gambar sering lebih jelas daripada tiga paragraf. Sebagian besar alat AI bisa menerima gambar, jadi manfaatkan:
+
+- **Sketsa tangan.** Gambar susunan halaman di kertas, foto, lalu lampirkan. Tidak perlu rapi.
+- **Screenshot aplikasi lain** yang tampilannya kamu suka, sebagai contoh gaya (bukan untuk ditiru persis).
+- **Screenshot masalah.** Saat tampilan berantakan, kirim gambarnya beserta keterangan: "di HP, tombol ini tertutup menu".
+- **Contoh data dan file.** Lampirkan contoh file Excel yang akan diimpor, contoh struk, atau dokumen yang formatnya harus diikuti.
+- **Kode yang sudah benar.** "Buat halaman Pesanan dengan pola yang sama seperti `src/pages/produk.tsx`."
+
+```text
+Ini sketsa halaman dashboard yang saya mau (terlampir). Di atas ada
+ringkasan penjualan hari ini, di bawahnya tabel 10 pesanan terbaru.
+Ikuti gaya komponen yang sudah ada di proyek. Tanyakan dulu kalau ada
+bagian sketsa yang kurang jelas.
+```
+
+## Minta AI berpikir dulu
+
+Untuk masalah yang rumit (desain database, bug yang membingungkan, fitur yang menyentuh banyak bagian), jangan langsung minta kode. Minta AI menimbang dulu:
+
+```text
+Jangan tulis kode dulu. Pikirkan beberapa cara untuk menyelesaikan ini,
+bandingkan kelebihan dan kekurangannya, lalu rekomendasikan satu.
+```
+
+Banyak alat juga punya **mode rencana** atau **mode berpikir** yang membuat AI menyusun rencana sebelum mengubah file. Pakai mode ini untuk pekerjaan besar.
+
+## Beri AI sebuah peran
+
+Menyebut peran membantu AI memakai sudut pandang yang tepat:
+
+- "Sebagai peninjau keamanan, periksa kode login ini."
+- "Sebagai peneliti UX, apa yang akan membingungkan pengguna baru di alur pendaftaran ini?"
+- "Sebagai pengguna lansia yang jarang memakai HP, coba jelaskan langkah checkout ini."
+
+Peran tidak membuat AI tiba-tiba ahli, tapi membantu mengarahkan apa yang ia perhatikan.
+
 ## Satu tugas dalam satu waktu
 
 Prompt "buatkan aplikasi toko online lengkap" akan menghasilkan ribuan baris kode yang tidak bisa kamu periksa. Pecah menjadi langkah kecil yang masing-masing bisa dites:

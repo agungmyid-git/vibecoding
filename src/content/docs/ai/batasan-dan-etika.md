@@ -2,7 +2,7 @@
 title: Privasi, lisensi & etika memakai AI
 description: Apa yang aman dibagikan ke AI, soal hak cipta kode, dan transparansi kepada pengguna.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 ## Apa yang tidak boleh dikirim ke AI

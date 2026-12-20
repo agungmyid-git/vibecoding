@@ -63,8 +63,36 @@ Selain file instruksi, simpan juga:
 
 Kalau suatu hari kamu kembali ke proyek setelah tiga bulan, atau meminta bantuan orang lain, catatan ini sangat berharga.
 
+## Jaga file aturan tetap hidup
+
+File aturan bukan dokumen sekali tulis. Perbarui setiap kali kamu menemukan sesuatu yang perlu diingat AI:
+
+- **Kamu mengulang instruksi yang sama** di beberapa sesi? Pindahkan ke file aturan.
+- **AI melakukan kesalahan yang sama dua kali?** Tambahkan larangannya. Contoh: "Jangan pakai library moment.js, proyek ini memakai date-fns."
+- **Selesai sesi yang banyak pelajarannya?** Minta AI sendiri yang merangkum:
+
+```text
+Sebelum kita tutup sesi ini, rangkum pelajaran penting dari pekerjaan
+tadi (keputusan, jebakan yang kita temui, cara yang akhirnya berhasil).
+Usulkan tambahan untuk CLAUDE.md, tapi tunjukkan dulu ke saya sebelum
+mengubah file.
+```
+
+Tinjau usulannya. Simpan hanya yang berlaku umum untuk proyek, bukan detail sekali pakai, supaya file aturan tetap ringkas.
+
 ## Kelola panjang percakapan
 
-- Mulai sesi baru untuk setiap fitur atau tugas yang berbeda.
-- Kalau AI mulai berputar-putar atau mengulang kesalahan yang sama, hentikan. Rangkum situasinya, mulai sesi baru, dan beri ringkasan itu sebagai konteks.
-- Berikan hanya file yang relevan. Konteks berlebihan juga bisa membingungkan.
+### Jendela konteks: "meja kerja" AI
+
+Semua yang dibaca AI dalam satu sesi (pesanmu, file yang dibuka, hasil perintah, jawabannya sendiri) masuk ke **jendela konteks**. Bayangkan seperti meja kerja: luasnya terbatas. Semakin penuh, semakin besar kemungkinan AI melupakan instruksi di awal, mencampur urusan lama dengan tugas baru, dan bekerja lebih lambat.
+
+Selain itu, setiap pesan baru membuat AI membaca ulang isi meja tersebut. Pada alat yang menghitung pemakaian berdasarkan **token** (satuan potongan teks), percakapan yang sangat panjang berarti biaya atau kuota yang lebih cepat habis.
+
+### Kapan membersihkan konteks
+
+- **Mulai sesi baru untuk setiap fitur atau tugas yang berbeda.** Banyak alat punya perintah untuk mengosongkan percakapan (misalnya `/clear`) atau meringkasnya (misalnya `/compact`).
+- **Kalau AI mulai berputar-putar** atau mengulang kesalahan yang sama, hentikan. Rangkum situasinya, mulai sesi baru, dan beri ringkasan itu sebagai konteks. Lihat juga [Saat AI terjebak dalam lingkaran](/ai/alur-kerja/#saat-ai-terjebak-dalam-lingkaran).
+- **Berikan hanya file yang relevan.** Konteks berlebihan juga bisa membingungkan.
+- **Sebaliknya, manfaatkan konteks panjang saat memang perlu**, misalnya saat AI harus memahami alur yang melibatkan banyak file sekaligus. Untuk penjelajahan besar seperti itu, [subagen](/ai/mcp-subagen-skill/) bisa membantu agar percakapan utama tetap ringan.
+
+Karena aturan penting sudah tertulis di file aturan, memulai sesi baru tidak berarti mulai dari nol. AI akan membacanya lagi secara otomatis.

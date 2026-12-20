@@ -38,12 +38,14 @@ sidebar:
 | **Idempoten** | Sifat proses yang hasilnya tetap sama walau dijalankan berkali-kali |
 | **IDOR** | Celah saat pengguna bisa mengakses data orang lain dengan mengganti ID |
 | **Index** | Struktur di database yang mempercepat pencarian |
+| **Jendela konteks** | Batas jumlah teks yang bisa "diingat" AI dalam satu sesi |
 | **JSON** | Format teks untuk pertukaran data |
 | **JWT** | Token berisi informasi login yang ditandatangani secara digital |
 | **Lint/Linter** | Alat pemeriksa pola kode bermasalah |
 | **LLM** | Large Language Model, jenis model AI seperti Claude atau GPT |
 | **Localhost** | Komputer sendiri; alamat untuk mencoba aplikasi secara lokal |
 | **Lockfile** | File pencatat versi persis setiap dependensi |
+| **MCP** | Model Context Protocol: standar untuk menyambungkan AI ke alat dan layanan lain (browser, database, GitHub) |
 | **Migrasi** | File yang mencatat perubahan struktur database |
 | **MVP** | Versi produk terkecil yang sudah berguna |
 | **N+1** | Masalah performa: satu query memicu banyak query tambahan |
@@ -72,6 +74,7 @@ sidebar:
 | **SEO** | Search Engine Optimization: upaya agar halaman mudah ditemukan di mesin pencari |
 | **Serverless** | Model hosting di mana kode dijalankan per permintaan tanpa mengelola server |
 | **Session** | Penanda bahwa pengguna sedang login |
+| **Skill** | Paket instruksi siap pakai yang mengajari AI cara mengerjakan jenis tugas tertentu |
 | **SQL** | Bahasa untuk mengelola dan bertanya ke database relasional |
 | **SQL injection** | Serangan dengan menyisipkan perintah SQL lewat input |
 | **SSR / SSG** | Server-Side Rendering / Static Site Generation: halaman disusun di server atau saat build, bukan di browser |
@@ -80,6 +83,8 @@ sidebar:
 | **Stack trace** | Jejak lokasi kode saat error terjadi |
 | **Staging** | Lingkungan uji yang mirip produksi |
 | **Status code** | Kode jawaban HTTP (200, 404, 500, dan seterusnya) |
+| **Subagen** | Asisten AI tambahan yang mengerjakan sebagian tugas secara terpisah lalu melapor ke percakapan utama |
+| **TDD** | Test-driven development: menulis tes lebih dulu, baru kode yang membuatnya lulus |
 | **Token** | (1) Penanda login/akses; (2) potongan teks yang dihitung model AI |
 | **TypeScript** | JavaScript dengan pengecekan tipe |
 | **WCAG** | Standar internasional aksesibilitas konten web |
