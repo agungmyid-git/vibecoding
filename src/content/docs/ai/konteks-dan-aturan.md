@@ -18,6 +18,10 @@ Sebagian besar alat AI coding membaca file instruksi khusus secara otomatis:
 | GitHub Copilot | `.github/copilot-instructions.md` |
 | Banyak alat lain | `AGENTS.md` |
 
+:::tip[Siap pakai]
+Unduh file aturan berdasarkan panduan ini di [Memakai panduan ini bersama AI](/mulai/pakai-bersama-ai/), lalu sesuaikan contoh di bawah dengan proyekmu.
+:::
+
 ## Isi yang disarankan
 
 ```markdown

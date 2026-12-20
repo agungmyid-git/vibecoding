@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && wrangler deploy"
+    "deploy": "astro build && wrangler deploy",
+    "prebuild": "node scripts/build-llms.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.3",

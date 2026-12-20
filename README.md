@@ -43,3 +43,7 @@ npx wrangler login   # sekali saja
 npm run deploy       # build + deploy ke Cloudflare Workers
 ```
 Konfigurasi ada di `wrangler.jsonc`. Header keamanan diatur di `public/_headers`.
+
+## File untuk AI
+- `aturan/AGENTS.md`: aturan proyek siap pakai bagi vibecoder (sumber tunggal). Saat build, disalin ke `public/aturan/` sebagai `AGENTS.md`, `CLAUDE.md`, dan `vibecoder.mdc`.
+- `scripts/build-llms.mjs`: membuat `llms.txt` dan `llms-full.txt` dari isi panduan. Berjalan otomatis sebelum `npm run build`.
