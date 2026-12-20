@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Kritik paling tajam terhadap vibecoder: "Begitu ada error, mereka tidak bisa apa-apa." Padahal engineer senior juga tidak langsung tahu jawabannya. Bedanya, mereka punya **metode**.
+Error adalah bagian normal dari membangun software, dan engineer berpengalaman pun tidak selalu langsung tahu jawabannya. Yang membantu mereka adalah **metode** yang sistematis. Metode ini bisa kamu pakai juga.
 
 ## Metode 7 langkah
 

@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Keamanan adalah area yang paling sering dikritik dari aplikasi buatan vibecoder, dan kritiknya sering benar. Tapi kebanyakan celah berasal dari segelintir kesalahan yang sama dan **mudah dicegah** kalau kamu tahu apa yang dicari.
+Keamanan adalah area yang paling penting untuk diperhatikan sejak awal. Kabar baiknya, kebanyakan celah berasal dari segelintir kesalahan yang sama dan **mudah dicegah** kalau kamu tahu apa yang dicari.
 
 ## Berpikir seperti penyerang
 
