@@ -40,6 +40,8 @@ Aksesibilitas berarti aplikasi bisa dipakai oleh orang dengan keterbatasan pengl
 - **Ukuran tombol cukup besar** untuk disentuh jari (minimal sekitar 44×44 piksel)
 - **Jangan hanya mengandalkan warna** untuk menyampaikan informasi (misalnya error ditandai merah *dan* ikon/teks)
 
+Pendalaman aksesibilitas dan SEO ada di [SEO & aksesibilitas](/lanjutan/seo-aksesibilitas/).
+
 Alat cek gratis: **Lighthouse** di Chrome DevTools (tab Lighthouse), atau ekstensi **axe DevTools**.
 
 ```text

@@ -50,3 +50,39 @@ Banyak hosting (Vercel, Netlify, Cloudflare) juga bisa langsung terhubung ke rep
 ## Feature flag
 
 Untuk fitur besar, gunakan *feature flag*: kode baru sudah di-deploy, tapi baru diaktifkan untuk sebagian pengguna (atau hanya untukmu). Kalau bermasalah, matikan flag-nya tanpa perlu deploy ulang.
+
+## Contoh: deploy otomatis ke Cloudflare Workers
+
+Setelah job pengecekan lulus, tambahkan job deploy yang hanya berjalan di branch `main`:
+
+```yaml
+  deploy:
+    needs: cek
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+```
+
+Buat API token di dasbor Cloudflare (My Profile → API Tokens) dengan izin **seminimal mungkin**, misalnya hanya "Edit Cloudflare Workers" untuk akun tersebut, lalu simpan di GitHub Secrets.
+
+## Saat CI gagal
+
+1. Buka tab **Actions** di GitHub, klik run yang merah, lalu klik langkah yang gagal untuk melihat log-nya.
+2. Jalankan perintah yang sama di komputermu (`npm run lint`, `npm test`, dan seterusnya) untuk mereproduksi.
+3. Perbaiki penyebabnya. Jangan menonaktifkan langkah CI atau menandai tes sebagai "skip" agar lolos.
+
+```text
+Job CI ini gagal. Ini log-nya: [tempel]. Jelaskan penyebabnya dan perbaiki
+kodenya. Jangan mengubah file workflow atau menonaktifkan tes.
+```

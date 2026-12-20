@@ -24,6 +24,8 @@ Cerita tagihan cloud puluhan juta rupiah dalam semalam bukan mitos. Biasanya pen
 5. **Pantau pemakaian** mingguan di dasbor setiap layanan, terutama minggu-minggu awal setelah rilis.
 6. **Hapus sumber daya yang tidak dipakai**: database percobaan, bucket lama, server tes.
 
+Untuk fitur AI di dalam aplikasi, baca juga [Mengendalikan biaya AI](/lanjutan/biaya-ai/).
+
 ## Hitung kasar sebelum rilis
 
 ```text

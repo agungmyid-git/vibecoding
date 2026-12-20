@@ -32,3 +32,35 @@ Pastikan preview deployment **tidak** memakai database dan key produksi. Periksa
 ## Konfigurasi sebagai kode
 
 Simpan pengaturan infrastruktur dalam file di repo (misalnya `wrangler.jsonc`, `vercel.json`, `fly.toml`, `docker-compose.yml`) alih-alih hanya mengklik di dasbor. Pengaturan jadi tercatat di Git, bisa ditinjau, dan bisa dibangun ulang.
+
+## Contoh pembagian environment variable
+
+| Variabel | Development | Preview | Production |
+|---|---|---|---|
+| `DATABASE_URL` | Database lokal atau dev | Database staging | Database produksi |
+| `MIDTRANS_SERVER_KEY` | Kunci sandbox | Kunci sandbox | Kunci produksi |
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | URL pratinjau | `https://domainmu.id` |
+| `SENTRY_DSN` | (kosong) | DSN staging | DSN produksi |
+
+## Data untuk development: seed
+
+Buat skrip **seed** yang mengisi database development dengan data contoh yang realistis (pengguna uji, produk, pesanan). Manfaatnya:
+- Setiap orang (atau setiap sesi AI) bisa membangun ulang database dari nol dalam hitungan detik
+- Tidak ada godaan menyalin data asli pengguna ke laptop
+- Tes otomatis bisa berjalan di atas data yang konsisten
+
+```text
+Buat skrip seed untuk database development: 3 pengguna dengan peran berbeda
+(admin, staf, anggota), 20 produk, dan 10 pesanan dengan berbagai status.
+Gunakan data palsu yang realistis dalam konteks Indonesia. Pastikan skrip
+menolak berjalan jika DATABASE_URL mengarah ke produksi.
+```
+
+## Tanda lingkunganmu bercampur
+
+- Email uji terkirim ke pelanggan sungguhan
+- Transaksi uji muncul di laporan keuangan
+- Data yang kamu "coba-coba hapus" ternyata hilang dari aplikasi yang dipakai orang
+- Satu API key yang sama dipakai di semua tempat
+
+Kalau salah satu terjadi, segera pisahkan lingkungannya sebelum kejadian berikutnya lebih parah.

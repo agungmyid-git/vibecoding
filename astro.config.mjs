@@ -38,6 +38,7 @@ export default defineConfig({
         { label: '8. Operasional & Troubleshooting', items: [{ autogenerate: { directory: 'operasional' } }] },
         { label: '9. Performa & Scaling', items: [{ autogenerate: { directory: 'scaling' } }] },
         { label: '10. Pemeliharaan', items: [{ autogenerate: { directory: 'pemeliharaan' } }] },
+        { label: '11. Topik Lanjutan', items: [{ autogenerate: { directory: 'lanjutan' } }] },
         { label: 'Referensi', items: [{ autogenerate: { directory: 'referensi' } }] },
       ],
     }),

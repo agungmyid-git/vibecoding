@@ -41,12 +41,27 @@ Cetak, salin ke proyekmu, atau berikan ke AI untuk diperiksa satu per satu. Tida
 - [ ] Backup otomatis aktif **dan pemulihannya sudah diuji**
 - [ ] Database development terpisah dari produksi
 
+## Pembayaran (kalau ada)
+- [ ] Total dihitung di server, bukan dari data browser
+- [ ] Status lunas hanya dari webhook terverifikasi atau cek status ke API penyedia
+- [ ] Webhook idempoten dan menangani semua status (pending, expire, refund, dll.)
+- [ ] Semua skenario sudah diuji di mode sandbox
+- [ ] Server key hanya di backend
+
+## Fitur AI (kalau ada)
+- [ ] Login wajib, rate limit dan kuota per pengguna
+- [ ] Batas anggaran di dasbor penyedia AI
+- [ ] Pemakaian token dicatat per pengguna
+
 ## Kualitas & pengalaman
 - [ ] Tes untuk perhitungan uang, izin akses, dan alur utama
 - [ ] Alur utama sudah dicoba manual di HP dan laptop
 - [ ] Ada tampilan loading, kosong, dan error di setiap halaman data
 - [ ] Lighthouse: performa dan aksesibilitas memadai
 - [ ] Tidak ada data contoh (mock) atau teks "lorem ipsum" yang tertinggal
+- [ ] Title, meta description, dan Open Graph terisi di halaman publik
+- [ ] Alur utama bisa dipakai hanya dengan keyboard
+- [ ] File LICENSE ada (kalau repo publik) dan lisensi dependensi sudah dicek
 
 ## Infrastruktur & operasional
 - [ ] Environment variable produksi sudah diisi di hosting
@@ -57,6 +72,7 @@ Cetak, salin ke proyekmu, atau berikan ke AI untuk diperiksa satu per satu. Tida
 - [ ] Batas anggaran dan peringatan tagihan di setiap layanan berbayar
 - [ ] Kamu tahu cara rollback, mencabut key, dan memulihkan backup (`docs/runbook.md`)
 - [ ] Semua akun penting (GitHub, hosting, database, registrar, email) memakai 2FA
+- [ ] Kode pemulihan 2FA tersimpan aman, dan runbook pemulihan bencana tersedia di luar sistem utama
 
 ```text
 Periksa proyek ini terhadap checklist berikut satu per satu. Untuk setiap butir,

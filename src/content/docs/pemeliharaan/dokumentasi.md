@@ -29,3 +29,58 @@ pertama kali melihat proyek ini bisa menjalankannya dari nol. Sertakan
 prasyarat, langkah instalasi, variabel environment, perintah penting,
 struktur folder, dan cara deploy.
 ```
+
+## Contoh kerangka README
+
+````markdown
+# Nama Aplikasi
+
+Satu paragraf: aplikasi ini untuk apa dan untuk siapa.
+
+## Prasyarat
+- Node.js 22+
+- Akun Supabase (atau database PostgreSQL)
+
+## Menjalankan di komputer sendiri
+```bash
+git clone https://github.com/kamu/nama-aplikasi
+cd nama-aplikasi
+cp .env.example .env   # isi nilainya
+npm install
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
+
+## Perintah penting
+| Perintah | Fungsi |
+|---|---|
+| `npm run dev` | Menjalankan lokal |
+| `npm test` | Menjalankan tes |
+| `npm run build` | Build produksi |
+
+## Struktur folder
+(ringkas)
+
+## Deploy
+Push ke `main` akan otomatis deploy ke ... Lihat docs/runbook.md untuk rollback.
+
+## Kontak
+Pengelola: ...
+````
+
+## Dokumentasi untuk pengguna
+
+Selain dokumentasi teknis, pengguna juga butuh panduan:
+- **Halaman bantuan/FAQ** untuk pertanyaan yang sering muncul
+- **Catatan rilis** ("Yang baru") saat ada fitur baru atau perubahan cara pakai
+- **Pesan di dalam aplikasi** (tooltip, teks kosong yang menjelaskan) sering lebih efektif daripada dokumen terpisah
+
+## Jaga tetap segar
+
+Dokumentasi yang salah lebih berbahaya daripada tidak ada dokumentasi. Biasakan memperbarui dokumentasi dalam commit yang sama dengan perubahan kodenya, dan tambahkan aturan ini ke file instruksi AI:
+
+```markdown
+- Setiap perubahan perilaku, perintah, atau environment variable wajib
+  diikuti pembaruan README.md dan .env.example di commit yang sama.
+```

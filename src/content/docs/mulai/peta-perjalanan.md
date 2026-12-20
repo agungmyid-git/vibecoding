@@ -37,6 +37,17 @@ Panduan ini disusun mengikuti siklus hidup sebuah produk software. Kamu boleh me
 | [Performa & Scaling](/scaling/performa/) | Membuat aplikasi cepat dan siap menampung banyak pengguna |
 | [Pemeliharaan](/pemeliharaan/dependensi/) | Update dependensi, dokumentasi, utang teknis |
 
+## Tahap 5: Topik lanjutan sesuai kebutuhan
+
+| Bagian | Yang kamu pelajari |
+|---|---|
+| [Integrasi pembayaran](/lanjutan/pembayaran/) | Menerima pembayaran online di Indonesia dengan aman |
+| [Aplikasi mobile](/lanjutan/aplikasi-mobile/) | PWA, Expo, dan rilis ke Play Store/App Store |
+| [SEO & aksesibilitas](/lanjutan/seo-aksesibilitas/) | Mudah ditemukan dan bisa dipakai semua orang |
+| [Mengendalikan biaya AI](/lanjutan/biaya-ai/) | Token, estimasi biaya, dan teknik berhemat |
+| [Backup & pemulihan bencana](/lanjutan/pemulihan-bencana/) | RPO, RTO, runbook, dan latihan pemulihan |
+| [Lisensi & hak cipta kode AI](/lanjutan/lisensi-hak-cipta/) | Kepemilikan kode AI, memilih lisensi, memakai karya orang lain |
+
 ## Level kesiapan produk
 
 Tidak semua aplikasi butuh semua hal di panduan ini. Gunakan tabel berikut untuk menakar.

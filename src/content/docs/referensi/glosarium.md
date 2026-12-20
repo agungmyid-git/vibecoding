@@ -10,7 +10,6 @@ sidebar:
 | **API** | "Menu" yang disediakan sebuah program agar program lain bisa memakai layanannya |
 | **API key** | Kata sandi untuk memakai API. Harus dirahasiakan kecuali dinyatakan publik |
 | **Autentikasi** | Membuktikan siapa kamu (login) |
-| **Otorisasi** | Menentukan apa yang boleh kamu lakukan |
 | **Backend** | Bagian aplikasi yang berjalan di server |
 | **Branch** | Cabang kerja terpisah di Git |
 | **Build** | Proses mengubah kode sumber menjadi versi siap jalan |
@@ -36,6 +35,7 @@ sidebar:
 | **Halusinasi** | Saat AI mengarang informasi yang terdengar benar tapi salah |
 | **Hash** | Pengubahan data satu arah; dipakai untuk menyimpan password |
 | **HTTP/HTTPS** | Protokol komunikasi web; HTTPS adalah versi terenkripsi |
+| **Idempoten** | Sifat proses yang hasilnya tetap sama walau dijalankan berkali-kali |
 | **IDOR** | Celah saat pengguna bisa mengakses data orang lain dengan mengganti ID |
 | **Index** | Struktur di database yang mempercepat pencarian |
 | **JSON** | Format teks untuk pertukaran data |
@@ -48,26 +48,33 @@ sidebar:
 | **MVP** | Versi produk terkecil yang sudah berguna |
 | **N+1** | Masalah performa: satu query memicu banyak query tambahan |
 | **ORM** | Library untuk mengakses database tanpa menulis SQL langsung |
+| **Otorisasi** | Menentukan apa yang boleh kamu lakukan |
 | **OWASP** | Komunitas keamanan aplikasi; penerbit daftar OWASP Top 10 |
 | **Package manager** | Alat pengelola dependensi (npm, pip, composer) |
+| **Payment gateway** | Layanan perantara untuk menerima pembayaran online (QRIS, VA, e-wallet, kartu) |
 | **Production** | Lingkungan yang dipakai pengguna sungguhan |
 | **Prompt injection** | Serangan dengan menyisipkan instruksi jahat ke input AI |
 | **Pull Request (PR)** | Usulan penggabungan perubahan yang bisa ditinjau |
+| **PWA** | Progressive Web App: situs web yang bisa dipasang dan terasa seperti aplikasi HP |
 | **Query** | Permintaan data ke database |
 | **Rate limit** | Pembatasan jumlah permintaan dalam periode tertentu |
 | **Refactor** | Merapikan struktur kode tanpa mengubah perilakunya |
 | **Repository** | Folder proyek yang dilacak Git |
 | **RLS** | Row Level Security: aturan akses per baris di database |
 | **Rollback** | Kembali ke versi sebelumnya |
+| **RPO** | Recovery Point Objective: berapa banyak data yang rela hilang saat bencana |
+| **RTO** | Recovery Time Objective: berapa lama sistem boleh mati sebelum pulih |
 | **Runtime** | Lingkungan yang menjalankan kode (Node.js, Python, browser) |
 | **Scaling** | Kemampuan melayani lebih banyak pengguna |
 | **Schema/skema** | Struktur data: tabel, kolom, tipe, aturan |
 | **SDK** | Paket alat untuk memakai layanan tertentu dari kode |
 | **Secret** | Data rahasia yang memberi akses (key, password, token) |
+| **SEO** | Search Engine Optimization: upaya agar halaman mudah ditemukan di mesin pencari |
 | **Serverless** | Model hosting di mana kode dijalankan per permintaan tanpa mengelola server |
 | **Session** | Penanda bahwa pengguna sedang login |
 | **SQL** | Bahasa untuk mengelola dan bertanya ke database relasional |
 | **SQL injection** | Serangan dengan menyisipkan perintah SQL lewat input |
+| **SSR / SSG** | Server-Side Rendering / Static Site Generation: halaman disusun di server atau saat build, bukan di browser |
 | **SSRF** | Serangan yang membuat servermu mengakses alamat yang tidak seharusnya |
 | **Stack** | Kombinasi teknologi yang dipakai sebuah aplikasi |
 | **Stack trace** | Jejak lokasi kode saat error terjadi |
@@ -75,5 +82,6 @@ sidebar:
 | **Status code** | Kode jawaban HTTP (200, 404, 500, dan seterusnya) |
 | **Token** | (1) Penanda login/akses; (2) potongan teks yang dihitung model AI |
 | **TypeScript** | JavaScript dengan pengecekan tipe |
+| **WCAG** | Standar internasional aksesibilitas konten web |
 | **Webhook** | Panggilan otomatis dari layanan lain ke aplikasimu saat sesuatu terjadi |
 | **XSS** | Serangan dengan menyisipkan JavaScript jahat ke halaman |

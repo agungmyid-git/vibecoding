@@ -60,6 +60,8 @@ Prinsip yang dipegang para profesional: **backup yang belum pernah diuji pemulih
 - **Latih pemulihan** minimal sekali: pulihkan backup ke database baru dan pastikan aplikasinya jalan.
 - File unggahan pengguna (gambar, dokumen) juga perlu dibackup, bukan hanya database.
 
+Rencana yang lebih menyeluruh (RPO, RTO, runbook, latihan pemulihan) ada di [Backup & pemulihan bencana](/lanjutan/pemulihan-bencana/).
+
 ## Pisahkan lingkungan
 
 Jangan pernah mengembangkan atau menguji langsung di database produksi. Minimal punya dua database: **pengembangan** dan **produksi**. Lihat [Lingkungan](/infrastruktur/lingkungan/).

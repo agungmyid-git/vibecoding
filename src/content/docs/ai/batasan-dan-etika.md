@@ -17,6 +17,7 @@ Periksa kebijakan data alat AI yang kamu pakai. Banyak layanan menyediakan penga
 
 - Library yang kamu pakai punya lisensi (MIT, Apache, GPL, dan lainnya). Sebagian besar bebas dipakai untuk komersial, tapi lisensi tertentu seperti GPL dan AGPL punya kewajiban khusus. Minta AI memeriksa lisensi dependensi kalau produkmu komersial.
 - Jangan meminta AI menyalin kode, desain, atau aset dari produk orang lain secara utuh.
+- Pembahasan lengkap soal kepemilikan kode buatan AI ada di [Lisensi & hak cipta kode AI](/lanjutan/lisensi-hak-cipta/).
 
 ## Transparansi kepada pengguna
 
