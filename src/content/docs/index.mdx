@@ -1,0 +1,49 @@
+---
+title: Panduan Vibecoder
+description: Panduan lengkap bagi vibecoder non-IT agar aplikasi buatan AI dibangun dengan prinsip rekayasa perangkat lunak yang benar.
+template: splash
+hero:
+  tagline: AI bisa menulis kodenya. Kamu yang harus paham apa yang sedang dibangun. Panduan ini mengajarkan cara berpikir seorang engineer berpengalaman, dalam bahasa yang bisa dipahami siapa saja.
+  actions:
+    - text: Mulai belajar
+      link: /mulai/kenapa-panduan-ini/
+      icon: right-arrow
+    - text: Checklist sebelum rilis
+      link: /referensi/checklist-rilis/
+      icon: document
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Kritik itu ada benarnya. Tapi bisa dijawab.
+
+Banyak orang IT menertawakan aplikasi buatan vibecoder: API key bocor di kode, database terbuka untuk umum, aplikasi tumbang saat penggunanya baru seratus, dan pembuatnya bingung saat ada error karena tidak tahu apa yang terjadi di balik layar.
+
+Kritik semacam itu tidak menyerang kemampuan orang non-IT. Ia menyerang **kebiasaan menyerahkan semua keputusan kepada AI tanpa memahami akibatnya**. Kabar baiknya, pemahaman itu bisa dipelajari, dan kamu tidak perlu kuliah informatika empat tahun untuk memilikinya.
+
+<CardGrid>
+  <Card title="Pahami fondasinya" icon="open-book">
+    Cara kerja internet, frontend dan backend, database, bahasa pemrograman, dan alat kerja seorang developer.
+  </Card>
+  <Card title="Arahkan AI, jangan disetir AI" icon="pencil">
+    Menulis spesifikasi, membaca kode hasil AI, mengenali halusinasi, dan alur kerja yang terkendali.
+  </Card>
+  <Card title="Aman sejak awal" icon="warning">
+    Rahasia dan API key, login dan hak akses, validasi input, OWASP Top 10, hingga UU Pelindungan Data Pribadi.
+  </Card>
+  <Card title="Siap tumbuh" icon="rocket">
+    Deploy, domain, monitoring, troubleshooting, performa, dan scaling saat penggunamu bertambah.
+  </Card>
+</CardGrid>
+
+## Jalur belajar
+
+<CardGrid>
+  <LinkCard title="Mulai di sini" description="Kenapa panduan ini ada, dan cara memakainya." href="/mulai/kenapa-panduan-ini/" />
+  <LinkCard title="Peta perjalanan" description="Urutan belajar dari nol sampai produk siap dipakai orang." href="/mulai/peta-perjalanan/" />
+  <LinkCard title="Cara kerja aplikasi web" description="Fondasi yang wajib dipahami sebelum menulis prompt pertama." href="/fondasi/cara-kerja-web/" />
+  <LinkCard title="Keamanan dasar" description="Kesalahan keamanan yang paling sering dibuat vibecoder, dan cara mencegahnya." href="/keamanan/prinsip-dasar/" />
+  <LinkCard title="Troubleshooting" description="Metode sistematis saat aplikasi error, tanpa panik dan tanpa menebak." href="/operasional/troubleshooting/" />
+  <LinkCard title="Glosarium" description="Kamus istilah teknis dalam bahasa sehari-hari." href="/referensi/glosarium/" />
+</CardGrid>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vc.agung.my.id/sitemap-index.xml
