@@ -15,6 +15,10 @@
   "analytics_engine_datasets": [{ "binding": "MASUKAN", "dataset": "vc_masukan" }],
   // Pembatas spam: maksimal 5 kiriman per menit per pengunjung.
   "ratelimits": [{ "name": "BATAS", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  // Kirim setiap masukan ke email pemilik. Alamat tujuan disimpan sebagai secret:
+  //   npx wrangler secret put EMAIL_TUJUAN
+  // dan harus terverifikasi di Cloudflare Email Routing (destination address).
+  "send_email": [{ "name": "EMAIL" }],
   "routes": [
     { "pattern": "vc.agung.my.id", "custom_domain": true }
   ]

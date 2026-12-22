@@ -59,6 +59,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/analytics_engin
 ```
 
 Atau minta asisten AI yang tersambung ke Cloudflare merangkumnya.
+- **Email**: setiap masukan juga dikirim ke email pemilik lewat binding `send_email` (pengirim `masukan@agung.my.id`). Alamat tujuan disimpan sebagai secret, bukan di kode: `npx wrangler secret put EMAIL_TUJUAN`. Alamat itu harus terverifikasi sebagai *destination address* di Cloudflare Email Routing.
 
 ## File untuk AI
 - `aturan/AGENTS.md`: aturan proyek siap pakai bagi vibecoder (sumber tunggal). Saat build, disalin ke `public/aturan/` sebagai `AGENTS.md`, `CLAUDE.md`, dan `vibecoder.mdc`.

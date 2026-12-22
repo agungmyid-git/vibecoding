@@ -5,6 +5,9 @@
 // POST /api/masukan menerima masukan pembaca: halaman, pilihan "ya"/"belum",
 // dan komentar opsional. Data disimpan di Workers Analytics Engine tanpa nama,
 // email, atau alamat IP. Alamat IP hanya dipakai sesaat untuk membatasi spam.
+// Setiap masukan juga dikirim ke email pemilik situs lewat binding EMAIL.
+// Alamat tujuan disimpan sebagai secret EMAIL_TUJUAN (bukan di kode), dan harus
+// sudah diverifikasi sebagai destination address di Cloudflare Email Routing.
 
 const ASAL_DIIZINKAN = ['https://vc.agung.my.id', 'http://localhost:4321', 'http://localhost:8787'];
 const PILIHAN = new Set(['ya', 'belum']);
@@ -21,7 +24,34 @@ const json = (data, status = 200) =>
 const bersihkan = (teks, maks) =>
   teks.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/\s+/g, ' ').trim().slice(0, maks);
 
-async function terimaMasukan(request, env) {
+const PENGIRIM = 'masukan@agung.my.id';
+
+async function kirimEmail(env, halaman, pilihan, komentar) {
+  if (!env.EMAIL || !env.EMAIL_TUJUAN) return;
+  const waktu = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'full', timeStyle: 'short' });
+  const label = pilihan === 'ya' ? 'Membantu' : 'Belum membantu';
+  try {
+    await env.EMAIL.send({
+      from: PENGIRIM,
+      to: env.EMAIL_TUJUAN,
+      subject: `Masukan baru (${label}): ${halaman}`,
+      text: [
+        'Ada masukan baru di Panduan Vibe Coding.',
+        '',
+        `Halaman : https://vc.agung.my.id${halaman}`,
+        `Pilihan : ${label}`,
+        `Saran   : ${komentar || '(tidak ada)'}`,
+        `Waktu   : ${waktu} WIB`,
+        '',
+        'Email ini dikirim otomatis. Saran ditulis oleh pengunjung, jadi jangan klik tautan di dalamnya kecuali kamu yakin aman.',
+      ].join('\n'),
+    });
+  } catch (err) {
+    console.error('Gagal mengirim email masukan:', err && (err.code || err.message));
+  }
+}
+
+async function terimaMasukan(request, env, ctx) {
   if (request.method !== 'POST') return json({ ok: false, pesan: 'Metode tidak diizinkan' }, 405);
 
   const asal = request.headers.get('Origin');
@@ -62,13 +92,14 @@ async function terimaMasukan(request, env) {
     doubles: [1],
   });
 
+  ctx.waitUntil(kirimEmail(env, halaman, pilihan, komentar));
   return json({ ok: true });
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname === '/api/masukan') return terimaMasukan(request, env);
+    if (url.pathname === '/api/masukan') return terimaMasukan(request, env, ctx);
     if (url.pathname.startsWith('/api/')) return json({ ok: false, pesan: 'Tidak ditemukan' }, 404);
     return env.ASSETS.fetch(request);
   },
