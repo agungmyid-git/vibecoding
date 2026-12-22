@@ -7,7 +7,6 @@ const SITE = 'https://vc.agung.my.id';
 const DOCS = 'src/content/docs';
 const SECTIONS = [
   ['mulai', 'Mulai di Sini'],
-  ['praktik', 'Proyek Praktik: Katalog Warung'],
   ['fondasi', '1. Fondasi'],
   ['ai', '2. Bekerja dengan AI'],
   ['perencanaan', '3. Merencanakan Produk'],
@@ -20,6 +19,7 @@ const SECTIONS = [
   ['pemeliharaan', '10. Pemeliharaan'],
   ['lanjutan', '11. Topik Lanjutan'],
   ['referensi', 'Referensi'],
+  ['praktik', 'Proyek Praktik: Katalog Warung'],
 ];
 
 function parse(file) {
