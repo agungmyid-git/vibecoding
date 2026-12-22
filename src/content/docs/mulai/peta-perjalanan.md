@@ -7,6 +7,10 @@ sidebar:
 
 Panduan ini disusun mengikuti siklus hidup sebuah produk software. Kamu boleh melompat ke bagian yang sedang dibutuhkan, tapi kalau baru mulai, ikuti urutan ini.
 
+:::tip[Ingin jalur yang lebih pendek?]
+Pilih [jalur belajar sesuai kebutuhanmu](/mulai/jalur-belajar/), atau langsung praktik lewat [proyek katalog warung](/praktik/) dari nol sampai online.
+:::
+
 ## Tahap 1: Paham dulu, baru bangun
 
 | Bagian | Yang kamu pelajari | Kenapa penting |

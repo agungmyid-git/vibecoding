@@ -2,7 +2,7 @@
 title: Memakai panduan ini bersama AI
 description: Cara membuat AI coding-mu otomatis mengikuti prinsip panduan ini, cukup dengan menyalin satu file dan satu prompt.
 sidebar:
-  order: 4
+  order: 5
   badge:
     text: Praktis
     variant: tip
@@ -44,6 +44,10 @@ tanyakan kepada saya.
 ```
 
 5. Simpan dan commit ke Git. Mulai sekarang, AI akan membaca aturan ini setiap kali bekerja.
+
+:::tip[Mulai proyek baru dari template]
+Untuk proyek baru, unduh **[template-proyek.zip](/template-proyek.zip)**. Isinya sudah termasuk ketiga file aturan, prompt pembuka, `.gitignore`, `.env.example`, dan dokumen rencana kosong. Ekstrak, ganti nama foldernya, lalu buka dengan asisten AI-mu. Isinya bisa dilihat di [GitHub](https://github.com/agungmyid-git/vibecoding/tree/main/template).
+:::
 
 :::tip[Untuk alat berbasis browser]
 Lovable, Bolt, v0, Replit, dan sejenisnya biasanya punya menu **Knowledge**, **Custom Instructions**, **Project Rules**, atau **System Prompt** di pengaturan proyek. Salin seluruh isi [AGENTS.md](/aturan/AGENTS.md) ke sana.

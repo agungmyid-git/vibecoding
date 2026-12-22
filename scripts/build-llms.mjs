@@ -7,6 +7,7 @@ const SITE = 'https://vc.agung.my.id';
 const DOCS = 'src/content/docs';
 const SECTIONS = [
   ['mulai', 'Mulai di Sini'],
+  ['praktik', 'Proyek Praktik: Katalog Warung'],
   ['fondasi', '1. Fondasi'],
   ['ai', '2. Bekerja dengan AI'],
   ['perencanaan', '3. Merencanakan Produk'],
@@ -48,7 +49,7 @@ for (const [dir, label] of SECTIONS) {
   const items = files
     .map((f) => {
       const p = parse(join(full, f));
-      const slug = relative(DOCS, join(full, f)).replace(/\.mdx?$/, '');
+      const slug = relative(DOCS, join(full, f)).replace(/\.mdx?$/, '').replace(/\/index$/, '');
       return { ...p, url: `${SITE}/${slug}/`, section: label };
     })
     .sort((a, b) => a.order - b.order);
@@ -88,3 +89,54 @@ writeFileSync(
   `---\ndescription: Aturan proyek berdasarkan Panduan Vibe Coding (keamanan, kualitas, cara kerja)\nalwaysApply: true\n---\n\n${aturan}`,
 );
 console.log('File aturan disalin ke public/aturan/');
+
+// Bungkus folder template/ beserta file aturan menjadi public/template-proyek.zip.
+// Memakai format ZIP tanpa kompresi (stored) agar tidak butuh dependensi tambahan.
+const crcTable = Array.from({ length: 256 }, (_, n) => {
+  let c = n;
+  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  return c >>> 0;
+});
+const crc32 = (buf) => {
+  let c = 0xffffffff;
+  for (const b of buf) c = crcTable[(c ^ b) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+};
+function walk(dir, base = dir) {
+  return readdirSync(dir).flatMap((f) => {
+    const full = join(dir, f);
+    return statSync(full).isDirectory() ? walk(full, base) : [relative(base, full).split('\\').join('/')];
+  });
+}
+const ROOT = 'proyek-baru/';
+const files = walk('template').map((f) => [f, readFileSync(join('template', f))]);
+files.push(['AGENTS.md', Buffer.from(aturan)]);
+files.push(['CLAUDE.md', Buffer.from(aturan)]);
+files.push(['.cursor/rules/vibecoder.mdc', readFileSync('public/aturan/vibecoder.mdc')]);
+files.sort((a, b) => a[0].localeCompare(b[0]));
+const locals = [];
+const centrals = [];
+let offset = 0;
+for (const [name, data] of files) {
+  const fname = Buffer.from(ROOT + name, 'utf8');
+  const crc = crc32(data);
+  const h = Buffer.alloc(30);
+  h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt16LE(0x0800, 6);
+  h.writeUInt16LE(0, 8); h.writeUInt16LE(0, 10); h.writeUInt16LE(0x5b21, 12);
+  h.writeUInt32LE(crc, 14); h.writeUInt32LE(data.length, 18); h.writeUInt32LE(data.length, 22);
+  h.writeUInt16LE(fname.length, 26); h.writeUInt16LE(0, 28);
+  locals.push(h, fname, data);
+  const c = Buffer.alloc(46);
+  c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(20, 4); c.writeUInt16LE(20, 6); c.writeUInt16LE(0x0800, 8);
+  c.writeUInt16LE(0, 10); c.writeUInt16LE(0, 12); c.writeUInt16LE(0x5b21, 14);
+  c.writeUInt32LE(crc, 16); c.writeUInt32LE(data.length, 20); c.writeUInt32LE(data.length, 24);
+  c.writeUInt16LE(fname.length, 28); c.writeUInt32LE(offset, 42);
+  centrals.push(c, fname);
+  offset += 30 + fname.length + data.length;
+}
+const central = Buffer.concat(centrals);
+const end = Buffer.alloc(22);
+end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(files.length, 8); end.writeUInt16LE(files.length, 10);
+end.writeUInt32LE(central.length, 12); end.writeUInt32LE(offset, 16);
+writeFileSync('public/template-proyek.zip', Buffer.concat([...locals, central, end]));
+console.log(`template-proyek.zip: ${files.length} file`);

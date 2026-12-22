@@ -2,7 +2,7 @@
 title: Cara memakai panduan ini
 description: Tips belajar efektif, konvensi penulisan, dan cara menggunakan panduan ini bersama AI.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 ## Belajar sambil membangun

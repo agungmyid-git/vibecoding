@@ -28,6 +28,7 @@ export default defineConfig({
       ],
       sidebar: [
         { label: 'Mulai di Sini', items: [{ autogenerate: { directory: 'mulai' } }] },
+        { label: 'Proyek Praktik: Katalog Warung', items: [{ autogenerate: { directory: 'praktik' } }] },
         { label: '1. Fondasi', items: [{ autogenerate: { directory: 'fondasi' } }] },
         { label: '2. Bekerja dengan AI', items: [{ autogenerate: { directory: 'ai' } }] },
         { label: '3. Merencanakan Produk', items: [{ autogenerate: { directory: 'perencanaan' } }] },

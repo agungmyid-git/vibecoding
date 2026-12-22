@@ -1,6 +1,27 @@
 ---
 import Default from '@astrojs/starlight/components/Footer.astro';
+const halaman = Astro.url.pathname;
+const tampilkanMasukan = halaman !== '/' && halaman !== '/404/' && halaman !== '/404.html';
 ---
+
+{tampilkanMasukan && (
+  <section class="masukan" data-pagefind-ignore aria-labelledby="masukan-judul">
+    <p id="masukan-judul" class="masukan-tanya">Apakah halaman ini membantu?</p>
+    <div class="masukan-pilihan" role="group" aria-labelledby="masukan-judul">
+      <button type="button" data-pilihan="ya">👍 Ya</button>
+      <button type="button" data-pilihan="belum">🤔 Belum</button>
+    </div>
+    <form class="masukan-form" hidden>
+      <label for="masukan-komentar">Ada saran agar halaman ini lebih jelas? (opsional)</label>
+      <textarea id="masukan-komentar" maxlength="500" rows="3" placeholder="Tulis sarannya di sini. Jangan tulis nama, nomor HP, atau data pribadi."></textarea>
+      <button type="submit">Kirim</button>
+    </form>
+    <p class="masukan-status" role="status" aria-live="polite"></p>
+    <p class="masukan-catatan">
+      Masukan disimpan tanpa nama atau alamat IP. <a href="/privasi/">Kebijakan privasi</a>
+    </p>
+  </section>
+)}
 
 <Default />
 <div class="footer-situs" data-pagefind-ignore>
@@ -8,13 +29,112 @@ import Default from '@astrojs/starlight/components/Footer.astro';
     <a href="/">Beranda Panduan Vibe Coding</a>
     <span aria-hidden="true">·</span>
     <a href="https://github.com/agungmyid-git/vibecoding" target="_blank" rel="noopener noreferrer">github.com/agungmyid-git/vibecoding</a>
+    <span aria-hidden="true">·</span>
+    <a href="/privasi/">Privasi</a>
   </p>
   <p class="hak-cipta">
     © 2026 dikembangkan oleh <a href="https://agung.my.id" target="_blank" rel="noopener noreferrer">agung.my.id</a>
   </p>
 </div>
 
+<script>
+  const kotak = document.querySelector<HTMLElement>('.masukan');
+  if (kotak) {
+    const form = kotak.querySelector<HTMLFormElement>('.masukan-form')!;
+    const status = kotak.querySelector<HTMLElement>('.masukan-status')!;
+    const komentar = kotak.querySelector<HTMLTextAreaElement>('#masukan-komentar')!;
+    const tombolPilihan = kotak.querySelectorAll<HTMLButtonElement>('[data-pilihan]');
+    let pilihan = '';
+
+    const kirim = async (teks: string) => {
+      const res = await fetch('/api/masukan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ halaman: location.pathname, pilihan, komentar: teks }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+    };
+
+    tombolPilihan.forEach((tombol) =>
+      tombol.addEventListener('click', () => {
+        pilihan = tombol.dataset.pilihan || '';
+        tombolPilihan.forEach((t) => t.setAttribute('aria-pressed', String(t === tombol)));
+        form.hidden = false;
+        status.textContent = '';
+        komentar.focus();
+      }),
+    );
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const tombolKirim = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      tombolKirim.disabled = true;
+      status.textContent = 'Mengirim...';
+      try {
+        await kirim(komentar.value.slice(0, 500));
+        form.hidden = true;
+        tombolPilihan.forEach((t) => (t.disabled = true));
+        status.textContent = 'Terima kasih! Masukanmu sudah kami terima.';
+      } catch {
+        status.textContent = 'Maaf, masukan belum terkirim. Coba lagi sebentar lagi.';
+      } finally {
+        tombolKirim.disabled = false;
+      }
+    });
+  }
+</script>
+
 <style>
+  .masukan {
+    margin-top: 2.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.75rem;
+    background: var(--sl-color-gray-7, var(--sl-color-black));
+  }
+  .masukan-tanya { margin: 0 0 0.75rem; font-weight: 600; }
+  .masukan-pilihan { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .masukan button {
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--sl-color-gray-4);
+    background: transparent;
+    color: var(--sl-color-text);
+    cursor: pointer;
+  }
+  .masukan button:hover:not(:disabled) { border-color: var(--sl-color-text-accent); }
+  .masukan button[aria-pressed='true'] {
+    border-color: var(--sl-color-text-accent);
+    background: var(--sl-color-accent-low);
+  }
+  .masukan button:disabled { opacity: 0.6; cursor: default; }
+  .masukan-form { margin-top: 1rem; display: grid; gap: 0.5rem; }
+  .masukan-form[hidden] { display: none; }
+  .masukan-form label { font-size: var(--sl-text-sm); }
+  .masukan-form textarea {
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    padding: 0.6rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--sl-color-gray-4);
+    background: var(--sl-color-bg);
+    color: var(--sl-color-text);
+    resize: vertical;
+  }
+  .masukan-form button[type='submit'] {
+    justify-self: start;
+    background: var(--sl-color-text-accent);
+    color: var(--sl-color-black);
+    border-color: var(--sl-color-text-accent);
+    font-weight: 600;
+  }
+  .masukan-status { margin: 0.75rem 0 0; font-size: var(--sl-text-sm); }
+  .masukan-status:empty { display: none; }
+  .masukan-catatan { margin: 0.75rem 0 0; font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+  .masukan-catatan a { color: inherit; }
+
   .footer-situs {
     margin-top: 2.5rem;
     padding-top: 1.5rem;
