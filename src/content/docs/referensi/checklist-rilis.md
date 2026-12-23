@@ -16,7 +16,7 @@ Cetak, salin ke proyekmu, atau berikan ke AI untuk diperiksa satu per satu. Tida
 
 ## Keamanan
 
-Audit cepat 8 pengaman wajib ada di [ceklis keamanan vibe coding](/keamanan/ceklis-keamanan/).
+Audit cepat 20 pengaman wajib ada di [ceklis keamanan vibe coding](/keamanan/ceklis-keamanan/).
 
 - [ ] Tidak ada API key rahasia di kode frontend atau hasil build
 - [ ] Semua halaman dan API yang butuh login dicek di server

@@ -65,5 +65,5 @@ Review oleh AI bukan jaminan. Untuk aplikasi yang menyimpan data sensitif atau m
 :::
 
 :::tip[Ceklis praktis]
-Mau langsung memeriksa aplikasimu? Pakai [ceklis keamanan vibe coding](/keamanan/ceklis-keamanan/): 8 pengaman wajib, lengkap dengan cara memeriksa dan prompt siap salin.
+Mau langsung memeriksa aplikasimu? Pakai [ceklis keamanan vibe coding](/keamanan/ceklis-keamanan/): 20 pengaman wajib, lengkap dengan cara memeriksa dan prompt siap salin.
 :::
