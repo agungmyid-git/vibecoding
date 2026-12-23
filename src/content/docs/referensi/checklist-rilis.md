@@ -15,6 +15,9 @@ Cetak, salin ke proyekmu, atau berikan ke AI untuk diperiksa satu per satu. Tida
 - [ ] Lint, type check, dan build lulus tanpa error
 
 ## Keamanan
+
+Audit cepat 8 pengaman wajib ada di [ceklis keamanan vibe coding](/keamanan/ceklis-keamanan/).
+
 - [ ] Tidak ada API key rahasia di kode frontend atau hasil build
 - [ ] Semua halaman dan API yang butuh login dicek di server
 - [ ] Setiap akses data mengecek kepemilikan (uji dengan dua akun)

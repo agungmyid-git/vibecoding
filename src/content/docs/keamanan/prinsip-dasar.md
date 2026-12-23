@@ -63,3 +63,7 @@ dan cara perbaikannya. Jangan memperbaiki apa pun sebelum saya setujui.
 :::caution
 Review oleh AI bukan jaminan. Untuk aplikasi yang menyimpan data sensitif atau memproses uang, pertimbangkan review oleh profesional keamanan sebelum rilis publik.
 :::
+
+:::tip[Ceklis praktis]
+Mau langsung memeriksa aplikasimu? Pakai [ceklis keamanan vibe coding](/keamanan/ceklis-keamanan/): 8 pengaman wajib, lengkap dengan cara memeriksa dan prompt siap salin.
+:::

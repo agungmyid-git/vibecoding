@@ -44,6 +44,9 @@ Saya bukan programmer berlatar belakang IT. Saya ingin memahami apa yang dibangu
 - **Pesan error** untuk pengguna ramah dan umum; detail teknis hanya di log server. Log tidak berisi password, token, atau data pribadi lengkap.
 - **Fitur AI di aplikasi:** jangan taruh rahasia di system prompt, batasi data yang bisa diakses model lewat kode, perlakukan output model sebagai input tidak tepercaya, wajibkan login, kuota, dan `max_tokens`.
 - **CORS** tidak boleh `*` untuk API yang memakai login.
+- **Middleware autentikasi terpusat:** semua route tertutup kecuali dinyatakan publik. Aksi yang mengubah data tidak memakai `GET` dan dilindungi dari CSRF (cookie `SameSite`, token CSRF, atau cek `Origin`).
+- **Header keamanan** (Helmet atau konfigurasi header framework/hosting): CSP, HSTS, `X-Content-Type-Options`, `frame-ancestors`/`X-Frame-Options`, `Referrer-Policy`.
+- **Batas ukuran:** body request, panjang teks per field, dan pagination dengan limit maksimal (misalnya 100 baris per permintaan).
 
 ## Data pribadi (UU No. 27 Tahun 2022 tentang PDP)
 
