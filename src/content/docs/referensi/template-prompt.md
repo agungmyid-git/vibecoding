@@ -256,6 +256,18 @@ Tinjau seluruh kode proyek ini. Jangan ubah apa pun dulu. Buat daftar:
 Urutkan dari yang paling berdampak, dan sebutkan risikonya masing-masing.
 ```
 
+### Bersihkan AI slop
+
+```text
+Periksa proyek ini untuk tanda-tanda AI slop: logika berulang, kode dan paket
+yang tidak dipakai, abstraksi berlebihan, data palsu atau TODO yang tertinggal,
+catch kosong, tes yang tidak benar-benar menguji, dan gaya yang tidak konsisten.
+Jangan ubah apa pun dulu. Buat daftar dengan lokasi file, urutkan dari yang
+paling berisiko.
+```
+
+Penjelasan lengkap ada di [AI slop dan cara mencegahnya](/kualitas/ai-slop/).
+
 ### Refactor dengan aman
 
 ```text

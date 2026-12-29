@@ -69,6 +69,8 @@ Saya bukan programmer berlatar belakang IT. Saya ingin memahami apa yang dibangu
 - Tangani keadaan loading, kosong, dan error di setiap tampilan data. Pastikan tampilan layak di HP.
 - Gunakan HTML semantik dan pastikan dasar aksesibilitas (label formulir, `alt` gambar, navigasi keyboard, kontras).
 - Tidak boleh ada data palsu (mock), `TODO` tersembunyi, atau implementasi "sementara" yang dilaporkan sebagai selesai.
+- **Hindari AI slop:** pakai solusi paling sederhana, gunakan kembali fungsi dan komponen yang sudah ada sebelum membuat baru, ikuti pola yang sudah ada di proyek, jangan menambah fitur atau abstraksi yang tidak diminta, hapus kode percobaan yang tidak terpakai, dan jangan menelan error dengan `catch` kosong.
+- Teks untuk pengguna memakai bahasa Indonesia yang wajar, tanpa klise dan kata-kata besar. Jangan pernah mengarang testimoni, ulasan, jumlah pengguna, atau logo klien.
 
 ## Database dan perubahan berisiko
 

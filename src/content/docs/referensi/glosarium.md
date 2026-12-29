@@ -7,6 +7,7 @@ sidebar:
 
 | Istilah | Arti |
 |---|---|
+| **AI slop** | Hasil AI yang dibuat cepat dan banyak tapi asal jadi: kode menggembung, tampilan seragam, atau tulisan klise |
 | **API** | "Menu" yang disediakan sebuah program agar program lain bisa memakai layanannya |
 | **API key** | Kata sandi untuk memakai API. Harus dirahasiakan kecuali dinyatakan publik |
 | **Autentikasi** | Membuktikan siapa kamu (login) |

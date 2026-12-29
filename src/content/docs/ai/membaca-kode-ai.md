@@ -31,6 +31,10 @@ Setiap kali AI selesai bekerja, lihat perubahan lewat panel Source Control di VS
 | `TODO`, `FIXME`, "implementasi sederhana untuk sekarang" | Pekerjaan belum selesai |
 | Data contoh (mock) di kode produksi | Fitur terlihat jalan padahal palsu |
 
+:::tip[Kenali AI slop]
+Kode yang menggembung, logika berulang, dan tes pura-pura adalah tanda umum hasil AI yang asal jadi. Baca [AI slop dan cara mencegahnya](/kualitas/ai-slop/).
+:::
+
 ## Minta AI meninjau AI
 
 Gunakan sesi baru, atau model lain, sebagai peninjau. Peninjau yang tidak ikut menulis kode lebih jeli menemukan masalah.
